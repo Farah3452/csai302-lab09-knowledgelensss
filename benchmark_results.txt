@@ -1,0 +1,19 @@
+Data: 1000 unit vectors, dim=64, 10 queries, seed=42, k=10, M=8
+HNSW build time: 0.40s; nodes per layer (0..top): [1000, 129, 20, 5, 1]; entry point: node 520
+
+| method | ef | mean recall@10 | mean query time (ms) | mean distance computations |
+|---|---|---|---|---|
+| exact | - | 1.000 | 0.562 | 1000 |
+| HNSW | 10 | 0.590 | 0.162 | 188 |
+| HNSW | 50 | 0.890 | 0.440 | 467 |
+
+HNSW query trace (query 1, ef=50):
+  entry point = node 520 (top layer 4), dist=0.7854
+  layer 4: greedy search settled on node 520 (dist=0.7854) -> descend to layer 3
+  layer 3: greedy search settled on node 520 (dist=0.7854) -> descend to layer 2
+  layer 2: greedy search settled on node 520 (dist=0.7854) -> descend to layer 1
+  layer 1: greedy search settled on node 350 (dist=0.7601) -> descend to layer 0
+  layer 0: ef=50, expanded 53 nodes, visited 451
+  final candidates (node ids, best first): [628, 870, 106, 800, 28, 581, 444, 348, 281, 563]
+  exact top-10 ids      : [628, 870, 997, 106, 659, 800, 28, 145, 581, 444]
+  HNSW  top-10 ids      : [628, 870, 106, 800, 28, 581, 444, 348, 281, 563]

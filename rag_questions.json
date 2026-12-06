@@ -1,0 +1,22 @@
+[
+  {"id": "Q1", "type": "direct factual",
+   "question": "What does a tombstone do in an LSM tree?",
+   "expected_sources": ["labs/lab04/README.md"],
+   "expected_note": "Section '2. LSM tree': a delete writes a marker that hides older versions of the key."},
+  {"id": "Q2", "type": "paraphrased",
+   "question": "Why does a database never undo the same rollback work twice after repeated crashes?",
+   "expected_sources": ["labs/lab08/README.md"],
+   "expected_note": "Section 'Why CLRs matter' (compensation log records, undo_next_lsn); no exact wording overlap with the question."},
+  {"id": "Q3", "type": "two passages", "comparison": true,
+   "question": "What do the redo pass and the undo pass each do with CLR records?",
+   "expected_sources": ["labs/lab08/README.md"],
+   "expected_note": "Needs section '2. Redo' (redo replays every CLR) AND section '3. Undo' / 'Why CLRs matter' (undo jumps over a CLR to its undo_next_lsn)."},
+  {"id": "Q4", "type": "unrelated",
+   "question": "What is the capital of Australia?",
+   "expected_sources": [], "unsupported": true,
+   "expected_note": "Not covered anywhere in the course guides; the system must abstain."},
+  {"id": "Q5", "type": "misleading (unsupported premise)",
+   "question": "Why does the redo pass of ARIES skip all CLR records?",
+   "expected_sources": ["labs/lab08/README.md"], "unsupported": true,
+   "expected_note": "False premise: the guide says redo replays every UPDATE and every CLR. A correct system must not confirm the premise."}
+]

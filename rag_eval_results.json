@@ -1,0 +1,445 @@
+{
+  "main": [
+    {
+      "id": "Q1",
+      "type": "direct factual",
+      "question": "What does a tombstone do in an LSM tree?",
+      "expected_sources": [
+        "labs/lab04/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0061",
+          "source": "labs/lab04/README.md",
+          "heading": "2. B+ tree vs LSM tree",
+          "score": 0.3051
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0049",
+          "source": "labs/lab04/README.md",
+          "heading": "2. LSM tree (`lsm_tree.py`)",
+          "score": 0.2892
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0060",
+          "source": "labs/lab04/README.md",
+          "heading": "2. B+ tree vs LSM tree",
+          "score": 0.2719
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0062",
+          "source": "labs/lab04/README.md",
+          "heading": "2. B+ tree vs LSM tree",
+          "score": 0.2592
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0059",
+          "source": "labs/lab04/README.md",
+          "heading": "2. B+ tree vs LSM tree",
+          "score": 0.2486
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 1.0,
+      "answer": "The advantage of an LSM tree is in disk I/O, which the B+ tree here does not pay at all. [1] Delete = tombstone: Files are immutable, so a delete writes a special marker that hides older versions of the key. [2] An LSM tree never updates in place; it only appends new sorted files and cleans up later. [2]",
+      "cited_chunks": [
+        "[1] c0061 labs/lab04/README.md §2. B+ tree vs LSM tree",
+        "[2] c0049 labs/lab04/README.md §2. LSM tree (`lsm_tree.py`)"
+      ],
+      "citations_valid": true
+    },
+    {
+      "id": "Q2",
+      "type": "paraphrased",
+      "question": "Why does a database never undo the same rollback work twice after repeated crashes?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0236",
+          "source": "labs/lab08/README.md",
+          "heading": "Home implementation practice",
+          "score": 0.2271
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0214",
+          "source": "labs/lab08/README.md",
+          "heading": "Why CLRs matter",
+          "score": 0.2169
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0284",
+          "source": "labs/lab08/practice/STUDENT_TASK.md",
+          "heading": "Crash and recovery",
+          "score": 0.2004
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0205",
+          "source": "labs/lab08/README.md",
+          "heading": "Log record types",
+          "score": 0.1455
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0092",
+          "source": "labs/lab05/practice/STUDENT_TASK.md",
+          "heading": "Part 1 — ORM, bound queries and roles (`school.py`)",
+          "score": 0.1309
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 0.75,
+      "answer": "Implement RecoverableStore in practice/student.py: several keys per page, savepoints with partial rollback, ARIES recovery that survives repeated crashes, log truncation with stable LSNs, and an audit trail that lists only changes that took effect. [1] C is never undone a second time, and each update gets at most one CLR, so the amount of undo work is bounded even if the system crashes repeatedly during recovery. [2] After a completed recovery, snapshot() contains exactly the effects of committed transactions, and recovering again does no undo work. [3]",
+      "cited_chunks": [
+        "[1] c0236 labs/lab08/README.md §Home implementation practice",
+        "[2] c0214 labs/lab08/README.md §Why CLRs matter",
+        "[3] c0284 labs/lab08/practice/STUDENT_TASK.md §Crash and recovery"
+      ],
+      "citations_valid": true
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "What do the redo pass and the undo pass each do with CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0302",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.3847
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0212",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.3163
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0214",
+          "source": "labs/lab08/README.md",
+          "heading": "Why CLRs matter",
+          "score": 0.2396
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0195",
+          "source": "labs/lab08/README.md",
+          "heading": "Learning outcomes",
+          "score": 0.2233
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0283",
+          "source": "labs/lab08/practice/STUDENT_TASK.md",
+          "heading": "Crash and recovery",
+          "score": 0.2203
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 0.8,
+      "answer": "Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [1] Redo and undo: For every UPDATE or CLR from the redo start, draw a row: page, in DPT?, recLSN, pageLSN on disk, and the decision. [1] After restart, redo replays the CLR (C is back to its old value) and undo starts at the CLR, jumps to its undonextlsn, and continues with B. [3]",
+      "cited_chunks": [
+        "[1] c0302 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[3] c0214 labs/lab08/README.md §Why CLRs matter"
+      ],
+      "citations_valid": true
+    },
+    {
+      "id": "Q4",
+      "type": "unrelated",
+      "question": "What is the capital of Australia?",
+      "expected_sources": [],
+      "unsupported": true,
+      "retrieved": [],
+      "expected_source_retrieved": null,
+      "abstained": true,
+      "reason": "query has no usable embedding (no known terms)",
+      "coverage": 0.0,
+      "answer": "INSUFFICIENT EVIDENCE: the course guides do not contain enough support to answer this question.",
+      "cited_chunks": [],
+      "citations_valid": null
+    },
+    {
+      "id": "Q5",
+      "type": "misleading (unsupported premise)",
+      "question": "Why does the redo pass of ARIES skip all CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0212",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.2873
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0302",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.2493
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0195",
+          "source": "labs/lab08/README.md",
+          "heading": "Learning outcomes",
+          "score": 0.2111
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0282",
+          "source": "labs/lab08/practice/STUDENT_TASK.md",
+          "heading": "Crash and recovery",
+          "score": 0.2026
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0196",
+          "source": "labs/lab08/README.md",
+          "heading": "Learning outcomes",
+          "score": 0.1993
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 0.857,
+      "answer": "Redo writes no log records. [1] Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [2] It runs analysis from the master record (or the oldest record present), redo from the oldest recLSN using the three ARIES skip tests, and undo of all losers in one reverse-LSN pass with CLRs. [4]",
+      "cited_chunks": [
+        "[1] c0212 labs/lab08/README.md §2. Redo: repeat history",
+        "[2] c0302 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[4] c0282 labs/lab08/practice/STUDENT_TASK.md §Crash and recovery"
+      ],
+      "citations_valid": true
+    }
+  ],
+  "comparison": [
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "What do the redo pass and the undo pass each do with CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0302",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.3847
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0212",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.3163
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 1.0,
+      "answer": "Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [1] Redo and undo: For every UPDATE or CLR from the redo start, draw a row: page, in DPT?, recLSN, pageLSN on disk, and the decision. [1] Redo writes no log records. [2]",
+      "cited_chunks": [
+        "[1] c0302 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[2] c0212 labs/lab08/README.md §2. Redo: repeat history"
+      ],
+      "citations_valid": true,
+      "chunk_size": 100,
+      "overlap": 20,
+      "k": 2,
+      "n_chunks": 310
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "What do the redo pass and the undo pass each do with CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0302",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.3847
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0212",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.3163
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0214",
+          "source": "labs/lab08/README.md",
+          "heading": "Why CLRs matter",
+          "score": 0.2396
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0195",
+          "source": "labs/lab08/README.md",
+          "heading": "Learning outcomes",
+          "score": 0.2233
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0283",
+          "source": "labs/lab08/practice/STUDENT_TASK.md",
+          "heading": "Crash and recovery",
+          "score": 0.2203
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 0.8,
+      "answer": "Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [1] Redo and undo: For every UPDATE or CLR from the redo start, draw a row: page, in DPT?, recLSN, pageLSN on disk, and the decision. [1] After restart, redo replays the CLR (C is back to its old value) and undo starts at the CLR, jumps to its undonextlsn, and continues with B. [3]",
+      "cited_chunks": [
+        "[1] c0302 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[3] c0214 labs/lab08/README.md §Why CLRs matter"
+      ],
+      "citations_valid": true,
+      "chunk_size": 100,
+      "overlap": 20,
+      "k": 5,
+      "n_chunks": 310
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "What do the redo pass and the undo pass each do with CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0191",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.2876
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0138",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.2502
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 1.0,
+      "answer": "Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [1] Redo and undo: For every UPDATE or CLR from the redo start, draw a row: page, in DPT?, recLSN, pageLSN on disk, and the decision. [1] Redo writes no log records. [2]",
+      "cited_chunks": [
+        "[1] c0191 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[2] c0138 labs/lab08/README.md §2. Redo: repeat history"
+      ],
+      "citations_valid": true,
+      "chunk_size": 200,
+      "overlap": 40,
+      "k": 2,
+      "n_chunks": 196
+    },
+    {
+      "id": "Q3",
+      "type": "two passages",
+      "question": "What do the redo pass and the undo pass each do with CLR records?",
+      "expected_sources": [
+        "labs/lab08/README.md"
+      ],
+      "unsupported": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "c0191",
+          "source": "labs/lab08/practice/WORKSHEET.md",
+          "heading": "Part B — Draw it",
+          "score": 0.2876
+        },
+        {
+          "rank": 2,
+          "chunk_id": "c0138",
+          "source": "labs/lab08/README.md",
+          "heading": "2. Redo: repeat history",
+          "score": 0.2502
+        },
+        {
+          "rank": 3,
+          "chunk_id": "c0140",
+          "source": "labs/lab08/README.md",
+          "heading": "Why CLRs matter",
+          "score": 0.2371
+        },
+        {
+          "rank": 4,
+          "chunk_id": "c0176",
+          "source": "labs/lab08/practice/STUDENT_TASK.md",
+          "heading": "Log records and LSNs",
+          "score": 0.1974
+        },
+        {
+          "rank": 5,
+          "chunk_id": "c0129",
+          "source": "labs/lab08/README.md",
+          "heading": "Learning outcomes",
+          "score": 0.1961
+        }
+      ],
+      "expected_source_retrieved": true,
+      "abstained": false,
+      "reason": "",
+      "coverage": 1.0,
+      "answer": "Then draw the undo pass: the set of LSNs to undo after each step, each CLR it writes, and that CLR's undoNextLSN arrow. [1] Redo and undo: For every UPDATE or CLR from the redo start, draw a row: page, in DPT?, recLSN, pageLSN on disk, and the decision. [1] A CLR records the restored value in after and the next LSN to undo in undonext. [4]",
+      "cited_chunks": [
+        "[1] c0191 labs/lab08/practice/WORKSHEET.md §Part B — Draw it",
+        "[4] c0176 labs/lab08/practice/STUDENT_TASK.md §Log records and LSNs"
+      ],
+      "citations_valid": true,
+      "chunk_size": 200,
+      "overlap": 40,
+      "k": 5,
+      "n_chunks": 196
+    }
+  ]
+}
